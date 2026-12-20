@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+# Fotos y nombres de la familia: NUNCA al repositorio
+private/
+seed.local.sql
+*.local.sql
