@@ -1,6 +1,6 @@
 // Ajustes generales del juego (textos editables).
 export const APP_NAME = 'Los de siempre';
-export const TAGLINE = 'Doce caras. Veintitrés preguntas. Cero piedad.';
+export const TAGLINE = 'Doce caras. Veinticuatro preguntas. Cero piedad.';
 export const POLL_MS = 4000; // refresco de seguridad por si falla el tiempo real
 
 // {name} se sustituye por el nombre de la persona ganadora.

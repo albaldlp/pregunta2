@@ -3,12 +3,14 @@ import { configured } from './lib/supabase.js';
 import * as api from './lib/api.js';
 import { POLL_MS } from './config/settings.js';
 import { QUESTIONS } from './config/questions.js';
-import { $ } from './ui/dom.js';
+import { $, unlockSound } from './ui/dom.js';
 import home from './ui/screens/home.js';
 import identity from './ui/screens/identity.js';
 import lobby from './ui/screens/lobby.js';
+import card from './ui/screens/card.js';
 import vote from './ui/screens/vote.js';
 import wait from './ui/screens/wait.js';
+import reveal from './ui/screens/reveal.js';
 import results from './ui/screens/results.js';
 import final from './ui/screens/final.js';
 
@@ -24,6 +26,7 @@ const ctx = {
   get state() { return state; },
   get family() { return family; },
   api, toast, token: api.getToken,
+  refresh: () => refresh(),
   // Ejecuta una acción: evita dobles pulsaciones, avisa al resto y refresca.
   async run(fn) {
     if (busy) return; busy = true;
@@ -55,8 +58,19 @@ function route() {
   const g = state.game;
   if (!state.me.family_id) return show('identity', 'identity', identity);
   if (g.status === 'lobby') return show('lobby', 'lobby', lobby);
-  if (g.status === 'voting') return state.my_vote ? show('wait', 'wait' + g.q_index, wait) : show('vote', 'vote' + g.q_index, vote);
-  if (g.status === 'revealed') return show('results', 'res' + g.q_index, results);
+  if (g.status === 'card') return show('card', 'card' + g.q_index, card);
+  if (g.status === 'voting' || g.status === 'duel_voting') {
+    const duel = g.status === 'duel_voting';
+    return state.my_vote
+      ? show('wait', `wait${duel ? '-duel' : ''}${g.q_index}`, wait)
+      : show('vote', `vote${duel ? '-duel' : ''}${g.q_index}`, vote);
+  }
+  if (g.status === 'revealing' || g.status === 'duel_revealing') {
+    return show('reveal', `reveal-${g.status}${g.q_index}`, reveal);
+  }
+  if (g.status === 'revealed' || g.status === 'duel_revealed') {
+    return show('results', `res-${g.status}${g.q_index}`, results);
+  }
   return show('final', 'final', final);
 }
 
@@ -81,6 +95,8 @@ async function refresh() {
 if (!configured) {
   app.innerHTML = '<div class="center" style="padding-top:60px"><h1 class="d" style="font-size:34px">Falta configurar la base de datos</h1><p class="mu">Define VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY (mira el README).</p></div>';
 } else {
+  // Desbloquea el audio tras la primera interacción, como exigen los móviles.
+  addEventListener('pointerdown', unlockSound, { once: true });
   refresh();
   setInterval(() => { if (!document.hidden && api.getToken()) refresh(); }, POLL_MS);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
