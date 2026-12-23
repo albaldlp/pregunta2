@@ -1,5 +1,6 @@
 import { QUESTIONS } from '../../config/questions.js';
 import { cardInfo } from '../../config/cards.js';
+import { shuffledForRound } from '../../game/logic.js';
 import { card, esc, adminClose, unlockSound, $, $$ } from '../dom.js';
 
 export default {
@@ -9,9 +10,14 @@ export default {
     const reverse = !duel && g.current_card === 'reverse';
     const info = cardInfo(g.current_card);
     const question = g.current_question || QUESTIONS[g.q_index] || '';
-    const candidates = duel
+    const orderedCandidates = duel
       ? ctx.family.filter((f) => (g.duel_finalists ?? []).includes(f.id))
       : ctx.family;
+    // Fotos mezcladas en cada pregunta, con el mismo orden en todos los móviles.
+    const candidates = shuffledForRound(
+      orderedCandidates,
+      `${g.id}:${g.q_index}:${duel ? 'duel' : 'vote'}`
+    );
     this.pick = null;
 
     root.innerHTML = `<div class="top"><div class="d prog">${duel ? '⚔️ Duelo' : `Pregunta ${g.q_index + 1} de ${g.q_total}`}</div><span class="chip" id="cnt"></span></div>
@@ -19,7 +25,7 @@ export default {
       ${info && !duel ? `<div class="card-banner ${reverse ? 'reverse' : ''}"><b>${info.icon} ${esc(info.title)}</b><span>${esc(info.short)}</span></div>` : ''}
       <div class="note"><p class="d">${esc(question)}</p></div>
       <p class="hint">${duel
-        ? 'Después de las anécdotas o defensas, vota a la persona finalista que debe ganar el duelo. Tu voto no se puede cambiar.'
+        ? 'Después de las defensas o pruebas vivientes, vota a la persona finalista que mejor encaja con la pregunta. Tu voto no se puede cambiar.'
         : reverse
           ? 'Ojo: esta vez toca votar a quien sea MENOS probable. Tu voto no se puede cambiar.'
           : 'Toca la foto de quien mejor encaja. Tu voto no se puede cambiar.'}</p>

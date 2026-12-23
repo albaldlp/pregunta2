@@ -62,7 +62,32 @@ export function duelFinalists(results) {
   return finalists.map((r) => r.family_id).sort((a, b) => a - b);
 }
 
-export const pct = (v, total) => (total ? ((v / total) * 100).toFixed(1).replace('.', ',') : '0') + ' %';
+// Porcentajes enteros, sin decimales: 33 %, 50 %, 100 %…
+export const pct = (v, total) => (total ? Math.round((v / total) * 100) : 0) + ' %';
+
+// Orden aleatorio pero estable para una misma semilla. Así las fotos salen
+// mezcladas en cada pregunta, igual en todos los móviles y sin cambiar si
+// alguien recarga la página a mitad de la votación.
+export function shuffledForRound(list, seedText) {
+  let seed = 2166136261;
+  for (const ch of String(seedText)) {
+    seed ^= ch.codePointAt(0);
+    seed = Math.imul(seed, 16777619);
+  }
+  const random = () => {
+    seed += 0x6D2B79F5;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const shuffled = [...list];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 export const votesWord = (n) => (n === 1 ? 'voto' : 'votos');
 export const joinNames = (names) =>
   names.length > 1 ? names.slice(0, -1).join(', ') + ' y ' + names.at(-1) : names[0] ?? '';

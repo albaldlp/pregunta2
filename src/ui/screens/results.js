@@ -65,12 +65,11 @@ export default {
             ? '↩️ La persona menos probable'
             : 'Más votado';
 
-    const challenge = !duelRevealed && total > 0 && ['imitation', 'anecdote'].includes(g.current_card)
+    const winnerNames = joinNames(winners.map((w) => w.name));
+    const challenge = !duelRevealed && total > 0 && g.current_card === 'anecdote'
       ? `<section class="challenge">
-           <h2 class="d">${g.current_card === 'imitation' ? '🎭 ¡A imitar!' : '🎙️ Anécdota relámpago'}</h2>
-           <p>${g.current_card === 'imitation'
-             ? `${esc(joinNames(winners.map((w) => w.name)))}, imita cómo reaccionarías en esta situación.`
-             : `${esc(joinNames(winners.map((w) => w.name)))}, o un voluntario, cuenta una vez en la que esto ocurrió de verdad.`}</p>
+           <h2 class="d">🎙️ Prueba viviente</h2>
+           <p>Contad un momento real que demuestre por qué <b>${esc(winnerNames)}</b> ${winners.length === 1 ? 'encaja' : 'encajan'} con esta pregunta. Puede contarlo ${winners.length === 1 ? 'la persona ganadora' : 'una de las personas ganadoras'} o cualquier voluntario.</p>
            <button class="btn sm" id="challenge-timer">Temporizador de 20 segundos</button>
            <div class="challenge-count d" id="challenge-count" aria-live="polite"></div>
          </section>`
@@ -80,13 +79,13 @@ export default {
       ? duelEligible
         ? `<section class="duel-box">
              <h2 class="d">⚔️ Ahora, el duelo</h2>
-             <p>Finalistas: <b>${esc(finalistNames)}</b>. Que cada persona se defienda o cuente una anécdota y después abre la segunda votación.</p>
+             <p>Finalistas: <b>${esc(finalistNames)}</b>. Que cada persona defienda por qué encaja con la pregunta o cuente una prueba viviente, y después abre la segunda votación.</p>
              <button class="btn pk" id="open-duel">Abrir votación del duelo</button>
              <button class="btn ghost" id="next">Saltar el duelo y seguir</button>
            </section>`
         : `<button class="btn pk" id="next">${isLast ? 'Ver resultados finales' : 'Siguiente pregunta'}</button>`
       : `<p class="center mu" style="margin-top:22px">${duelEligible
-          ? `Preparad las anécdotas: el duelo será entre ${esc(finalistNames)}.`
+          ? `Preparad vuestra defensa o prueba viviente: el duelo será entre ${esc(finalistNames)}.`
           : 'Comentad el resultado. El administrador pasará a la siguiente pregunta.'}</p>`;
 
     root.innerHTML = `<div class="results-top">${soundButtonHTML()}</div>

@@ -52,11 +52,11 @@ npm run dev
 2. Aparece un código de 6 caracteres. Pulsa **Copiar enlace para invitar** y envíalo al grupo (el código ya va dentro del enlace).
 3. Cada persona abre el enlace, entra y elige su foto. Las plazas son únicas: no se pueden repetir.
 4. En la sala, cada persona puede proponer opcionalmente una **pregunta de la familia**. El administrador la aprueba o rechaza sin saber quién la escribió.
-5. El administrador pulsa **Empezar partida**. Todos ven la misma pregunta, votan (un voto, sin cambios) y ven cuántos han votado.
-6. El administrador pulsa **Cerrar votación y revelar** (si faltan votos pide una segunda pulsación). Todos ven la cuenta atrás y el resultado a la vez, con porcentajes y quién ha votado a quién.
+5. El administrador pulsa **Empezar partida**. Todos ven la misma pregunta y las fotos mezcladas en un orden aleatorio que cambia en cada pregunta; votan (un voto, sin cambios) y ven cuántos han votado.
+6. El administrador pulsa **Cerrar votación y revelar** (si faltan votos pide una segunda pulsación). Todos ven la cuenta atrás y el resultado a la vez, con porcentajes sin decimales y quién ha votado a quién.
 7. Tras revelar, cualquiera puede pulsar **«Yo también lo he hecho»** para confesarse. El botón se puede retirar y no afecta a la clasificación.
-8. En las preguntas 5, 10, 15 y 20 sale una **carta especial**: «Al revés», «Imitación», «Anécdota relámpago», «Duelo» o «Pregunta de la familia». El administrador abre la ronda cuando la familia ha leído la carta.
-9. Si sale **Duelo**, tras el primer resultado las personas finalistas pueden defenderse o contar una anécdota y se hace una segunda votación solo entre ellas.
+8. En las preguntas 5, 10, 15 y 20 sale una **carta especial**: «Al revés», «Prueba viviente», «Duelo» o «Pregunta de la familia». En «Prueba viviente», alguien cuenta un momento real que demuestre por qué la persona ganadora encaja con la pregunta. El administrador abre la ronda cuando la familia ha leído la carta.
+9. Si sale **Duelo**, tras el primer resultado las personas finalistas pueden defender por qué encajan con la pregunta o contar una prueba viviente, y se hace una segunda votación solo entre ellas.
 10. Tras la última pregunta aparecen el podio y la clasificación completa.
 
 Casos cubiertos: empates (en cada ronda, en «Al revés», en el duelo y en el final), cero votos, recarga durante la carta, la cuenta atrás, los resultados o el duelo, móvil que se desconecta (se recupera solo), administrador desconectado (los demás ven un aviso y la partida espera), jugadores que entran con la partida ya empezada (si su plaza está libre), y plazas ocupadas por error (el administrador puede echar a alguien desde la sala con la ×).

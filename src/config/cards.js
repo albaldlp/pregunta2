@@ -6,23 +6,17 @@ export const CARD_INFO = {
     short: 'Vota a quien sea MENOS probable.',
     description: 'Esta vez gana quien reciba menos votos. Piensa bien: no votes a la persona que mejor encaja, sino a la que menos encaja. Esta ronda no suma a la clasificación final.'
   },
-  imitation: {
-    icon: '🎭',
-    title: 'Imitación',
-    short: 'La persona ganadora tendrá que imitarlo.',
-    description: 'Votad como siempre. Cuando salga la persona ganadora, tendrá que imitar cómo reaccionaría en esa situación.'
-  },
   anecdote: {
     icon: '🎙️',
-    title: 'Anécdota relámpago',
-    short: 'Habrá que contar una historia real en 20 segundos.',
-    description: 'Votad como siempre. Después, la persona ganadora o un voluntario contará una vez en la que aquello ocurrió de verdad.'
+    title: 'Prueba viviente',
+    short: 'Habrá que demostrarlo con una anécdota real.',
+    description: 'Votad a quien mejor encaja con la pregunta. Después, alguien contará en 20 segundos un momento real que demuestre por qué la persona ganadora encaja tan bien.'
   },
   duel: {
     icon: '⚔️',
     title: 'Duelo',
     short: 'Las personas más votadas se enfrentarán en una segunda votación.',
-    description: 'Primero votad como siempre. Después, las personas finalistas podrán defenderse o contar una anécdota y habrá una segunda votación solo entre ellas.'
+    description: 'Primero votad como siempre. Después, cada finalista podrá defender por qué encaja con la pregunta o contar una prueba viviente, y habrá una segunda votación solo entre las personas finalistas.'
   },
   family: {
     icon: '💌',

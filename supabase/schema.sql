@@ -80,6 +80,10 @@ create table if not exists game_rounds (
   primary key (game_id, q_index)
 );
 
+-- La antigua carta de imitación ya no se usa: si una partida creada antes
+-- la tenía asignada, pasa a ser «Prueba viviente» (anecdote).
+update game_rounds set card_type = 'anecdote' where card_type = 'imitation';
+
 create table if not exists confessions (
   game_id    uuid not null references games(id) on delete cascade,
   q_index    int  not null,
@@ -394,7 +398,7 @@ begin
     if v_pos > coalesce(array_length(v_deck, 1), 0) then
       select array_agg(card order by random()) into v_deck
         from (
-          select unnest(array['reverse', 'imitation', 'anecdote', 'duel']) as card
+          select unnest(array['reverse', 'anecdote', 'duel']) as card
           union all
           select 'family'
            where exists (
@@ -418,8 +422,8 @@ begin
        limit 1
        for update;
       if not found then
-        v_card := (array['reverse', 'imitation', 'anecdote', 'duel'])
-                  [1 + floor(random() * 4)::int];
+        v_card := (array['reverse', 'anecdote', 'duel'])
+                  [1 + floor(random() * 3)::int];
       else
         update family_questions
            set status = 'used', used_q_index = v_q, updated_at = now()
