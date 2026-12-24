@@ -17,7 +17,6 @@ export const QUESTIONS = [
   'Si tuvierais que organizar unas vacaciones todos juntos, ¿quién debería encargarse de las reservas?',
   'Si os hicieran a todos un reality show, ¿quién tendría más protagonismo?',
   '¿Quién es el más competitivo de los 12?',
-  '¿Quién es más probable que se pierda siguiendo el GPS?',
   '¿Quién es más probable que se quede sin batería justo en el momento importante?',
   '¿Quién cuenta mejor las historias?',
   '¿Quién tiene más paciencia?',
